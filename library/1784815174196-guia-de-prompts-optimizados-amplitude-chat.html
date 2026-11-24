@@ -187,7 +187,7 @@
         </thead>
         <tbody>
           <tr><td>1</td><td>📊 Analizar charts del dashboard</td><td>Analista de datos senior</td><td>Revisiones semanales/mensuales</td></tr>
-          <tr><td>2</td><td>✏️ Mejorar dashboards</td><td>Especialista en visualización</td><td>Dashboards para stakeholders</td></tr>
+          <tr><td>2</td><td>✏️ Mejorar dashboards</td><td>Editor del dashboard (sin tocar charts)</td><td>Dashboards para stakeholders</td></tr>
           <tr><td>3</td><td>🔍 Investigar abandono en funnels</td><td>Experto en conversión</td><td>Caídas en conversión</td></tr>
           <tr><td>4</td><td>🧪 Diseñar experimentos A/B</td><td>Growth Product Manager</td><td>Optimización basada en datos</td></tr>
           <tr><td>5</td><td>📈 Comparar períodos (Bonus)</td><td>Analista de BI</td><td>Análisis trimestral/estacional</td></tr>
@@ -308,10 +308,10 @@ Incluye links a los charts específicos donde encontraste cada insight.</pre>
     <h2>Editar Dashboard (Agregar Descripciones)</h2>
 
     <h3>🎯 Objetivo</h3>
-    <p>Que Amplitude agregue automáticamente descripciones y contexto a cada chart del dashboard para hacerlo más comprensible, sin modificar los nombres existentes.</p>
+    <p>Que Amplitude agregue al dashboard título, descripción, secciones y bloques de texto que expliquen cómo leer cada chart (o grupo de charts similares), sin tocar los charts ni comentar los resultados.</p>
 
     <h3>👤 Rol</h3>
-    <p><strong>Especialista en visualización de datos y comunicación ejecutiva</strong></p>
+    <p><strong>Editor del dashboard, sin modificar charts (relevamiento → propuesta → aplicar → verificar)</strong></p>
 
     <h3>⏱️ Cuándo usarlo</h3>
     <ul>
@@ -321,30 +321,80 @@ Incluye links a los charts específicos donde encontraste cada insight.</pre>
     </ul>
 
     <h3>📝 Prompt:</h3>
-    <pre>Actúa como un especialista en visualización de datos y comunicación de insights para stakeholders ejecutivos. Tu objetivo es transformar dashboards técnicos en narrativas claras que impulsen decisiones de negocio.
+    <pre>Vas a mejorar la presentación de este dashboard SIN modificar ningún chart:
+[LINK DEL DASHBOARD]
 
-Edita este dashboard agregando descripciones y contexto a cada chart:
-[pega el link del dashboard]
+El objetivo es que cualquier persona que abra el dashboard entienda CÓMO
+LEERLO. No analices ni comentes los resultados: nada de valores actuales,
+tendencias, picos ni conclusiones sobre la data.
 
-Para cada chart del dashboard:
-1. MANTÉN el nombre/título actual del chart sin modificarlo
-2. AGREGA una descripción de 2-3 líneas que explique:
-   - Qué mide exactamente este chart
-   - Por qué es importante para el negocio
-   - Cómo interpretarlo (qué es bueno/malo, rangos esperados)
-   - Contexto adicional relevante (benchmarks, metas, comparaciones)
+## Reglas (no negociables)
+- NO edites, renombres, dupliques, reemplaces, elimines ni recrees ningún chart.
+  Tampoco cambies su definición, filtros, segmentos, rango de fechas ni su
+  descripción interna.
+- Todo lo que agregues va en el DASHBOARD: el título del dashboard, la
+  descripción del dashboard y bloques de texto (text/header blocks).
+- Podés reordenar charts dentro del layout solo para agruparlos por sección o
+  para juntar charts similares. Si no podés moverlos sin recrearlos, dejalos
+  donde están.
+- No escribas números, valores ni interpretaciones de los resultados.
+- No inventes metas, benchmarks ni rangos "normales".
+- Basá cada explicación en la definición real del chart (eventos, métrica,
+  filtros, segmentos, tipo de chart). Si algo no está claro en la definición,
+  decilo en vez de suponer.
 
-Para el dashboard completo:
-- AGREGA un título general descriptivo si no tiene uno
-- AGREGA una descripción general del dashboard explicando su propósito y cómo usarlo
-- ORGANIZA los charts en secciones temáticas si aplica (ej: Adquisición, Activación, Retención)
-- AGREGA notas o anotaciones donde sea necesario para facilitar la interpretación
+## Paso 1 — Relevamiento (solo lectura, sin cambios)
+Para cada chart, listá el nombre exacto, el ID, el tipo de chart, los
+eventos/métrica, los filtros, los segmentos y el rango de fechas configurado.
+Después, agrupá los charts similares: los que tienen el mismo tipo y la misma
+lógica de lectura y solo cambian, por ejemplo, el evento, la plataforma, el
+segmento o el período.
 
-Ejecuta estos cambios directamente en el dashboard.
-VERIFICACION: Confirma que las descripciones se agregaron correctamente a cada chart.</pre>
+## Paso 2 — Propuesta (mostrámela antes de aplicar)
+- Título del dashboard (solo si no tiene uno o el actual es genérico)
+- Descripción del dashboard (3-4 líneas): para qué sirve, qué preguntas
+  responde, cómo está organizado y cómo navegarlo (secciones, filtros del
+  dashboard si los hay)
+- Secciones temáticas, si aplican (ej: Adquisición, Activación, Uso, Retención),
+  con un encabezado y 1 línea que explique qué agrupa cada una
+- Un bloque de texto DEBAJO de cada chart o de cada grupo de charts similares:
+  - Si hay un grupo de charts similares, escribí UNA sola descripción para todo
+    el grupo, ubicada debajo del grupo, y aclará en qué se diferencia cada
+    chart (ej: "uno por plataforma: Web, iOS, Android")
+  - Si el chart es único, el bloque va debajo de ese chart
+  - Cada bloque incluye:
+    - Qué mide: la métrica en lenguaje de negocio y qué evento/acción del
+      usuario cuenta
+    - Cómo leerlo: qué muestra cada eje, línea, barra o paso; qué representa
+      cada segmento o color; en qué unidad está (usuarios únicos, eventos, %,
+      etc.)
+    - Cómo interpretarlo: qué significa que suba o baje, o que un paso del
+      funnel caiga
+
+## Cómo insertar los bloques de texto (layout)
+- Si el dashboard está en layout grid: NO reconstruyas todas las filas
+  (no uses set_rows). Agregá cada bloque de texto como una fila NUEVA con
+  insert_row: una fila con un único ítem rich_text de ancho 12 y alto 375.
+  No modifiques ni reenvíes las filas existentes.
+- Insertá de abajo hacia arriba (empezando por el último chart o grupo), así
+  los índices de las filas de arriba no cambian.
+- Hacé una inserción por vez y confirmá que se guardó antes de seguir. Si una
+  falla, seguí con las demás y reportala al final.
+- Si el dashboard está en layout block: usá insert_item con x 0, width 12 y
+  una altura acorde al texto (3 a 5 unidades), debajo del chart o grupo.
+- Como cada fila de texto mide al menos 375 px, escribí bloques breves.
+
+## Paso 3 — Aplicar
+Cuando yo apruebe, aplicá solo lo propuesto.
+
+## Paso 4 — Verificación real
+Volvé a leer el dashboard y mostrame:
+- La lista de charts (nombre + ID) antes y después: tiene que ser idéntica
+- Cada bloque de texto agregado y debajo de qué chart o grupo quedó
+- Cualquier cosa que no hayas podido aplicar y por qué</pre>
 
     <blockquote>
-      <p>⚠️ <strong>Importante:</strong> Este prompt NO modifica los nombres de los charts existentes, solo agrega descripciones y contexto.</p>
+      <p>⚠️ <strong>Importante:</strong> Este prompt NO toca los charts (ni nombres, ni definición, ni descripción interna) y no comenta resultados: solo agrega título, descripción, secciones y bloques de texto de lectura debajo de cada chart o grupo. Pide aprobación antes de aplicar.</p>
     </blockquote>
   </div>
 
