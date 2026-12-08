@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prompts probados · Dashboards y reportes con IA en Amplitude</title>
+<meta name="claude:search" content="Guía de training con los prompts de Amplitude AI probados en un proyecto demo: AI Chat (Fast, Default, Deep research), Dashboard Agent, Session Replay Agent, MCP, Skills y AI Context. Cada prompt tiene un botón para copiar, para qué sirve y qué se verificó. Página larga con tarjetas blancas sobre fondo gris y bloques de código oscuros.">
+<style>
+:root{--ink:#1C1F24;--muted:#5B6170;--violet:#6369D1;--bg:#F1F2F4;--card:#fff;--line:#D5DAE0;--green:#1F8A4C;--warn:#B45A09;--pink:#E84B8A;--dark:#1C1F24}
+*{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+.top{background:var(--dark);color:#fff;padding:40px 6vw 32px} .top .k{font:600 12px 'Roboto Mono',monospace;color:#4ADE4A;letter-spacing:.08em}
+.top h1{margin:.3em 0 .2em;font-size:34px} .top p{color:#B8BDC6;max-width:780px;margin:0}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:10px 6vw;display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:600} nav a:hover{color:var(--violet)}
+main{padding:24px 6vw 60px;max-width:1280px} h2{font-size:24px;margin:42px 0 6px} h2 small{font:600 12px 'Roboto Mono',monospace;color:var(--violet);display:block;letter-spacing:.06em}
+.lead{color:var(--muted);margin:0 0 18px;max-width:860px}
+.card{background:var(--card);border-radius:14px;padding:20px 22px;margin:16px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.card header{display:flex;align-items:center;gap:10px;flex-wrap:wrap} .card h3{margin:0;font-size:18px;flex:1 1 300px}
+.pid{font:700 13px 'Roboto Mono',monospace;color:var(--violet)} .origen{color:var(--muted);font-size:13px;margin:6px 0 10px}
+.chip{font:600 11px 'Roboto Mono',monospace;padding:3px 9px;border-radius:20px;background:#ECEDFB;color:var(--violet)}
+.chip.ok{background:#E3F4EA;color:var(--green)} .chip.warn{background:#FBEFE3;color:var(--warn)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px} @media(max-width:860px){.grid2{grid-template-columns:1fr}}
+h4{margin:6px 0;font:700 11px 'Roboto Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+ul{margin:4px 0 8px;padding-left:20px} li{margin:3px 0;font-size:14px} ul.check li::marker{content:'✓  ';color:var(--green)}
+.code{position:relative;background:var(--dark);border-radius:10px;margin-top:12px} .code pre{margin:0;padding:16px 18px;color:#E6E8EC;font:12.5px/1.5 'Roboto Mono',ui-monospace,monospace;white-space:pre-wrap;word-break:break-word;max-height:420px;overflow:auto}
+.code button{position:absolute;top:8px;right:8px;background:#4ADE4A;border:0;border-radius:6px;padding:4px 10px;font-weight:700;cursor:pointer}
+table{border-collapse:collapse;width:100%;background:#fff;border-radius:12px;overflow:hidden;font-size:14px} th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top} thead th{color:var(--muted);font-size:12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px} .tile{background:#fff;border-radius:14px;padding:16px 18px} .tile b{display:block;margin-bottom:4px}
+.tile .n{font:700 12px 'Roboto Mono',monospace;color:var(--violet)} a{color:var(--violet)}
+.note{background:#FFF7EC;border-left:4px solid var(--warn);padding:10px 14px;border-radius:8px;font-size:14px}
+</style></head><body>
+<div class="top"><div class="k">TRAINING · AMPLITUDE AI · MINDERS</div>
+<h1>Dashboards y reportes con IA en Amplitude</h1>
+<p>Los prompts que probamos el 8 de diciembre de 2026 en un proyecto demo de Amplitude. Cada uno lleva para qué sirve, en qué modo correrlo y qué verificamos contra los datos (MCP de Amplitude + front). Reemplazá los [LINKS] por los tuyos.</p></div>
+<nav><a href="#modos">AI Chat: modos</a><a href="#chat">AI Chat: prompts</a><a href="#agentes">AI Agents</a><a href="#mcp">MCP</a><a href="#skills">Skills</a><a href="#contexto">AI Context</a><a href="#lecciones">Aprendizajes</a><a href="#docs">Documentación</a></nav>
+<main>
+
+<h2 id="modos"><small>AI CHAT</small>Fast, Default o Deep research</h2>
+<p class="lead">En el chat, el menú <b>+</b> ofrece <b>Fast mode (Haiku 4.5)</b> y <b>Deep research (Opus 4.8)</b>. Si no elegís ninguno, corre el modo <b>Default</b>. La documentación llama «Investigate» al modo Deep research.</p>
+<table><thead><tr><th></th><th>⚡ Fast</th><th>Default</th><th>🔬 Deep research</th></tr></thead><tbody><tr><th>Modelo (UI)</th><td>Haiku 4.5</td><td>El que elige Amplitude</td><td>Opus 4.8 (en la doc: Investigate)</td></tr><tr><th>Respuesta (doc)</th><td>2-10 s</td><td>30-60 s</td><td>4-5 min</td></tr><tr><th>Herramientas (doc)</th><td>2-4</td><td>4-6</td><td>10 o más</td></tr><tr><th>Crea charts</th><td>No</td><td>Sí</td><td>Sí</td></tr><tr><th>Usalo para</th><td>¿Cuánto? ¿Qué dice este chart?</td><td>Crear o modificar charts, dashboards y notebooks</td><td>¿Por qué? Causa raíz, reportes para decidir</td></tr><tr><th>En la prueba</th><td>25 s, 1 herramienta, números correctos</td><td>Dashboard de 8 charts en ~5 min (con confirmación)</td><td>Varios minutos + Data Science Agent (SQL y Python)</td></tr></tbody></table>
+
+<h2 id="chat"><small>AI CHAT</small>Prompts para dashboards, charts y reportes</h2>
+<p class="lead">P1 a P4 son nuevos o mejorados para este training. P5 a P10 vienen de la Guía de prompts optimizados y del notebook «Dominando el AI Chat», probados tal cual.</p>
+
+<article class="card" id="P1">
+  <header>
+    <span class="pid">P1</span>
+    <h3>Crear un dashboard de un flujo</h3>
+    <span class="chip mode">Default</span>
+    <span class="chip ok">Funciona</span>
+  </header>
+  <p class="origen">Origen: Nuevo (genérico, reutilizable en cualquier proyecto)</p>
+  <div class="grid2">
+    <div><h4>Para qué sirve</h4><ul class=""><li>Arma un dashboard completo de un flujo de conversión sin nombrar eventos: el agente los descubre en la taxonomía.</li><li>Fuerza el paso de exploración: lista eventos, transformaciones y duplicados antes de construir y pide confirmación.</li><li>Devuelve una tabla con cada chart y sus valores clave para validar.</li></ul></div>
+    <div><h4>Qué verificamos en el proyecto demo</h4><ul class="check"><li>Detectó la transformación tour_card, descartó duplicados y eligió device_type porque platform solo vale «Web». Pidió confirmación antes de construir.</li><li>Creó 8 charts en paralelo (8 sub-agentes Chart Agent) en 4 filas, en unos 4 minutos. El dashboard quedó sin publicar, en el espacio personal.</li><li>Funnel verificado con el MCP: 6.191 → 5.173 → 2.837 → 2.441 → 2.124 → 1.955 → 1.816 (29,3 %). Coincide exacto.</li><li>Ojo: en la exploración inicial, la consulta AmpSQL dio 3.003 / 720 usuarios porque todavía no incluía la data recién ingestada; los charts sí la incluían.</li><li>Ojo: los KPIs quedaron en vista headline = valor de AYER (384 / 86), no el total de 30 días que reportó el agente (6.191 / 1.819).</li><li>La retención («nday», Booking Completed → Search Performed) devolvió conteos sin %: el propio agente lo advirtió.</li></ul></div>
+  </div>
+  <div class="code"><button onclick="copy(this)">Copiar</button><pre>Actuá como analista de producto senior. Creá un dashboard sobre el flujo principal de conversión de este proyecto (desde la primera señal de intención hasta la conversión final).
+
+1. Antes de construir, explorá la taxonomía e identificá los eventos que forman el flujo, en orden lógico. Usá solo eventos con datos en los últimos 30 días; no inventes nombres. Si hay eventos fusionados (transformations) o duplicados, decime cuál usás y por qué.
+2. Construí entre 6 y 8 charts, últimos 30 días, intervalo diario:
+- KPI: usuarios únicos que inician el flujo y usuarios que convierten
+- Funnel completo del flujo (orden estricto, ventana de conversión 1 día)
+- Conversión del funnel en el tiempo
+- Funnel desglosado por la propiedad de dispositivo o plataforma más relevante
+- Tendencia diaria de los pasos clave
+- Tiempo hasta convertir
+- Retención de los usuarios que convirtieron
+3. Nombrá cada chart en español con el formato &quot;[Sección] · qué mide&quot; y agregale una descripción de una línea.
+4. Guardá todo en un dashboard llamado &quot;Flujo de conversión · &lt;nombre del producto&gt;&quot;, ordenado de arriba hacia abajo: KPIs, funnel, tendencias, retención.
+5. Al terminar devolveme: link del dashboard, una tabla con cada chart (nombre, tipo, eventos, filtros, rango) y los valores clave de cada uno para que pueda validarlos.
+No crees cohorts ni modifiques la taxonomía.</pre></div>
+</article>
+<article class="card" id="P2">
+  <header>
+    <span class="pid">P2</span>
+    <h3>Descripciones, secciones y layout sin tocar los charts</h3>
+    <span class="chip mode">Default</span>
+    <span class="chip ok">Funciona</span>
+  </header>
+  <p class="origen">Origen: Prompt #2 (Guía de prompts), mejorado: títulos de sección y descripción alineada debajo de cada chart</p>
+  <div class="grid2">
+    <div><h4>Para qué sirve</h4><ul class=""><li>Hace self-service un dashboard: descripción general, un título por sección y una guía de lectura por chart.</li><li>No toca charts ni comenta resultados; propone, espera tu OK, aplica y verifica que la lista de charts quede idéntica.</li><li>Inserta filas nuevas (insert_row) de abajo hacia arriba: nunca reconstruye el dashboard con set_rows.</li></ul></div>
+    <div><h4>Qué verificamos en el proyecto demo</h4><ul class="check"><li>Relevamiento correcto de los 8 charts (IDs y definiciones reales); esperó la aprobación.</li><li>Aplicó 4 títulos de sección (ancho 12) y 8 descripciones (ancho 6, alineadas bajo cada chart) más la descripción del dashboard.</li><li>Verificado con el MCP: mismos 8 chart IDs en el mismo orden y definición del funnel sin cambios.</li><li>Ojo: describió los KPIs como «total de 30 días» (muestran el valor de ayer) y el time-to-convert como barras (es over-time). Revisá los textos.</li></ul></div>
+  </div>
+  <div class="code"><button onclick="copy(this)">Copiar</button><pre>Vas a mejorar la presentación de este dashboard SIN modificar ningún chart:
+[LINK DEL DASHBOARD]
+
+Objetivo: que cualquier persona que lo abra entienda CÓMO LEERLO. No comentes resultados: nada de valores, tendencias, picos ni conclusiones.
+
+## Reglas (no negociables)
+- No edites, renombres, dupliques, reemplaces, elimines ni recrees ningún chart. No cambies su definición, filtros, segmentos, rango ni su descripción interna.
+- Todo lo que agregues va en el DASHBOARD: descripción del dashboard, títulos de sección y bloques de texto.
+- No escribas números ni interpretaciones. No inventes metas ni benchmarks.
+- Basá cada explicación en la definición real del chart. Si algo no está claro, decilo en vez de suponer.
+
+## Paso 1 — Relevamiento (solo lectura)
+Para cada chart listá: nombre, ID, tipo, eventos/métrica, filtros, segmentos y rango. Agrupá los charts en secciones temáticas.
+
+## Paso 2 — Propuesta (mostrámela y esperá mi OK)
+- Descripción del dashboard (3-4 líneas): para qué sirve, qué preguntas responde y cómo está organizado.
+- Un título de sección ARRIBA de cada grupo, con una línea que explique qué agrupa.
+- Una descripción DEBAJO de cada chart, alineada a su columna, con: Qué mide · Cómo leerlo (ejes, pasos, unidad) · Cómo interpretarlo (qué significa que suba o baje). Máximo 3 líneas.
+
+## Paso 3 — Aplicar (cuando yo apruebe)
+- Layout grid: NO uses set_rows ni reenvíes filas existentes. Insertá filas nuevas con insert_row, de abajo hacia arriba para no correr los índices. Título de sección = fila con un rich_text de ancho 12. Descripciones = fila con un rich_text por chart, con el mismo ancho que el chart de arriba. Usá el alto mínimo.
+- Layout block: insert_item con la misma x y ancho que el chart, altura de 3 a 5.
+- Una inserción por vez; si una falla, seguí y reportala al final.
+
+## Paso 4 — Verificación real
+Volvé a leer el dashboard y mostrame: la lista de charts (nombre + ID) antes y después, que tiene que ser idéntica; qué bloque quedó debajo o arriba de qué chart; y lo que no pudiste aplicar.</pre></div>
+</article>
+<article class="card" id="P3">
+  <header>
+    <span class="pid">P3</span>
+    <h3>Lectura rápida de un chart</h3>
+    <span class="chip mode">Fast</span>
+    <span class="chip ok">Funciona</span>
+  </header>
+  <p class="origen">Origen: Notebook «Dominando el AI Chat» (sección Charts)</p>
+  <div class="grid2">
+    <div><h4>Para qué sirve</h4><ul class=""><li>Conclusión en una frase sobre un chart existente, en segundos.</li><li>Ideal para revisar un chart que ya está bien armado, sin crear nada nuevo.</li></ul></div>
+    <div><h4>Qué verificamos en el proyecto demo</h4><ul class="check"><li>Respondió en unos 25 segundos con una sola herramienta (Getting data from URL).</li><li>Conversión 29,3 %. La mayor caída es tour_card → Booking Started (de 5.173 a 2.837, −45 %). Números correctos.</li></ul></div>
+  </div>
+  <div class="code"><button onclick="copy(this)">Copiar</button><pre>¿Qué me está diciendo este chart? Dame la conclusión principal en una frase y el paso con mayor caída.
+[LINK DEL CHART]</pre></div>
+</article>
+<article class="card" id="P4">
+  <header>
+    <span class="pid">P4</span>
+    <h3>Deep-dive de un chart (qué, dónde, quién, desde cuándo, qué hacer)</h3>
+    <span class="chip mode">Default (Deep research si hay que descartar hipótesis)</span>
+    <span class="chip ok">Funciona</span>
+  </header>
+  <p class="origen">Origen: Nuevo</p>
+  <div class="grid2">
+    <div><h4>Para qué sirve</h4><ul class=""><li>Explica un chart puntual y encuentra qué segmento explica el problema.</li><li>Separa un cambio nuevo de uno estructural y señal de ruido.</li><li>Cierra con hipótesis accionables y el chart o replay para validar cada una.</li></ul></div>
+    <div><h4>Qué verificamos en el proyecto demo</h4><ul class="check"><li>Tabla de caída por paso correcta: tour_card → Booking Started pierde 2.336 usuarios (45,2 %).</li><li>Encontró la causa: el dispositivo (Mac 67 %, Windows 65 %, iPhone 50 %, Android 45 %). País (52-57 %) y nuevos vs recurrentes (54 % vs 55 %) no explican la diferencia.</li><li>Lo clasificó como estructural (igual al período anterior) y cerró con 3 hipótesis, cada una con un chart o replay para validarla. Creó 4 charts de soporte.</li><li>Verificado con el MCP: Mac 69 %, Windows 65 %, iPhone 51 %, Android 46 % (ventana apenas más amplia). Además, es el patrón con el que se generó la data.</li><li>Ojo: el desglose por país usó Tour Card Clicked (evento de origen) en vez de tour_card.</li></ul></div>
+  </div>
+  <div class="code"><button onclick="copy(this)">Copiar</button><pre>Analizá en profundidad este chart, sin modificarlo:
+[LINK DEL CHART]
+
+1. Qué mide: eventos, métrica, ventana y rango, en 2 líneas.
+2. Dónde está el problema: el paso con mayor caída, en % y en usuarios.
+3. Quién lo explica: desglosá ese paso por 3 dimensiones disponibles (dispositivo, país, fuente de adquisición o nuevos vs recurrentes) y decime cuál explica más la diferencia.
+4. Desde cuándo: compará contra el período anterior equivalente y decime si el cambio es nuevo o estructural, y si es significativo o ruido.
+5. Qué hacer: 3 hipótesis accionables y qué chart o session replay revisarías para validar cada una.
+
+Respondé con una tabla y bullets, con link a cada chart que crees.</pre></div>
+</article>
+<article class="card" id="P5">
+  <header>
+    <span class="pid">P5</span>
+    <h3>Analizar todos los charts de un dashboard</h3>
+    <span class="chip mode">Deep research</span>
+    <span class="chip warn">Funciona, con salvedades</span>
+  </header>
+  <p class="origen">Origen: Prompt #1 (Guía de prompts)</p>
+  <div class="grid2">
+    <div><h4>Para qué sirve</h4><ul class=""><li>Revisión semanal o mensual: tendencias, anomalías y oportunidades chart por chart.</li><li>Compara contra el período anterior aunque los charts no tengan period-over-period.</li></ul></div>
+    <div><h4>Qué verificamos en el proyecto demo</h4><ul class="check"><li>Corrió un Data Science Agent (SQL + Python) y recalculó a mano la comparación contra el período anterior, porque ningún chart tenía period-over-period.</li><li>Hallazgo consistente con los otros análisis: mobile convierte mucho menos que desktop y la brecha es estructural.</li><li>Ojo: su fuente SQL todavía no incluía los 127 mil eventos cargados ese mismo día, y concluyó que «los datos dejaron de llegar el 19-nov». Los charts sí tenían esos datos.</li><li>Lo bueno: detectó el hueco y comparó 10 días contra 10 días en lugar de reportar una caída falsa de −50 %.</li></ul></div>
+  </div>
+  <div class="code"><button onclick="copy(this)">Copiar</button><pre>Actúa como un analista de datos senior especializado en product analytics y descubrimiento de insights accionables. Tu objetivo es identificar patrones ocultos, anomalías significativas y oportunidades de crecimiento que otros podrían pasar por alto.
+Analiza en profundidad cada chart de este dashboard durante los últimos 30 días:
+[LINK DEL DASHBOARD]
+Para la comparación con el período anterior:
+Si los charts del dashboard NO tienen period-over-period configurado:
+1. Consulta directamente los eventos del período anterior (30 días previos)
+2. Calcula las métricas clave para ambos períodos
+3. Genera la comparación manualmente para identificar cambios
+Si los charts SÍ tienen period-over-period configurado:
+1. Usa los datos de comparación ya disponibles en los charts
+2. Analiza las variaciones period-over-period directamente
+Para cada gráfico, identifica y presenta en formato de tabla:
+- Tendencias principales y patrones de comportamiento por segmento de usuarios
+- Anomalías o cambios significativos (especifica fechas y magnitud del cambio)
+- Diferencias entre segmentos clave: usuarios móviles vs web, nuevos vs recurrentes, por plan de suscripción
+- Oportunidades de optimización basadas en los datos
+- Correlaciones entre métricas que puedan revelar insights accionables
+- Comparación vs. período anterior: cambios &gt;10% con hipótesis de causas
+Prioriza los hallazgos en una lista numerada por impacto potencial en conversión y retención.
+Incluye links a los charts específicos donde encontraste cada insight.</pre></div>
+</article>
+<article class="card" id="P6">
+  <header>
+    <span class="pid">P6</span>
+    <h3>Investigar abandono en un funnel</h3>
+    <span class="chip mode">Default / Deep research</span>
+    <span class="chip ok">Funciona</span>
+  </header>
+  <p class="origen">Origen: Prompt #3 (Guía de prompts)</p>
+  <div class="grid2">
+    <div><h4>Para qué sirve</h4><ul class=""><li>Diagnóstico de causa raíz de una caída de conversión.</li><li>Segmenta por plataforma, nuevos vs recurrentes, adquisición y país, y cierra con hipótesis priorizadas.</li></ul></div>
+    <div><h4>Qué verificamos en el proyecto demo</h4><ul class="check"><li>Conversión 29,3 % vs 29,4 % en los 30 días previos: el abandono es estructural, no nuevo.</li><li>Peor paso tour_card → Booking Started (−2.336 usuarios, 45,2 %). En el teléfono reserva el 17 % y en desktop el 49 %.</li><li>Hipótesis priorizadas, incluida la de fallos de pago (3DS, rechazos, débito con 79,7 % de finalización). Los fallos de pago están en el seed.</li><li>Usó un Data Science Agent con SQL y Python y validó contra Amplitude. Números iguales al chart (6.191 → 1.816).</li></ul></div>
+  </div>
+  <div class="code"><button onclick="copy(this)">Copiar</button><pre>Actúa como un experto en optimización de conversión y análisis de comportamiento de usuarios. Tu objetivo es diagnosticar las causas raíz del abandono en funnels aplicando metodologías rigurosas de análisis cuantitativo y cualitativo.
+Investiga a fondo por qué los usuarios abandonan este funnel en los últimos 30 días:
+[LINK DEL FUNNEL]
+Analiza y presenta los resultados en secciones claras:
+1. Análisis de caída por paso:
+- Identifica el paso con mayor drop-off (% y número absoluto de usuarios)
+- Tiempo promedio entre pasos para usuarios que convierten vs. abandonan
+2. Segmentación de usuarios:
+Compara tasas de conversión entre:
+- Usuarios móviles (iOS/Android) vs web (desktop/mobile web)
+- Nuevos usuarios vs recurrentes
+- Por fuente de adquisición (orgánico, paid, referral, etc.)
+- Por geografía (top 5 países)
+- Por plan o tipo de cuenta (si aplica)
+3. Análisis de comportamiento:
+- Eventos o acciones previas al funnel que correlacionan con conversión exitosa
+- Eventos que realizan quienes abandonan vs. quienes convierten
+- Patrones temporales: días de la semana y horas del día con peor conversión
+4. Hipótesis de causas raíz:
+Lista numerada de 3-5 hipótesis concretas priorizadas por probabilidad e impacto.
+Compara con el período anterior (30 días previos) para identificar si el problema es nuevo o recurrente.
+Incluye el link al funnel en tu análisis.</pre></div>
+</article>
+<article class="card" id="P7">
+  <header>
+    <span class="pid">P7</span>
+    <h3>Diseñar experimentos A/B desde un funnel</h3>
+    <span class="chip mode">Default</span>
+    <span class="chip ok">Funciona</span>
+  </header>
+  <p class="origen">Origen: Prompt #4 (Guía de prompts)</p>
+  <div class="grid2">
+    <div><h4>Para qué sirve</h4><ul class=""><li>Pasa del diagnóstico a la acción: 5 experimentos con hipótesis, segmento, métricas, duración y prioridad.</li><li>Correr después del P6, en el mismo hilo, para reutilizar el diagnóstico.</li></ul></div>
+    <div><h4>Qué verificamos en el proyecto demo</h4><ul class="check"><li>Reutilizó el diagnóstico del hilo: web móvil es el 59 % de quienes buscan y reserva solo el 17,2 % (49,5 % en desktop).</li><li>5 experimentos con hipótesis, segmento, tamaño semanal, métricas, duración (Python, 90 % de confianza y 80 % de potencia), esfuerzo, impacto y riesgos.</li><li>Tabla final: E3 Wishlist (1), E1 ficha móvil con CTA fijo (2), E2 checkout exprés móvil (3), E4 débito (4), E5 Premium (5). Agregó una matriz esfuerzo vs impacto y cohorts por segmento.</li><li>Ojo: el impacto (unas 70 reservas por semana) es una estimación de planificación, no un efecto medido.</li></ul></div>
+  </div>
+  <div class="code"><button onclick="copy(this)">Copiar</button><pre>Actúa como un growth product manager con expertise en experimentación y metodología científica.
+Tu objetivo es diseñar experimentos A/B rigurosos, priorizados y accionables que maximicen el aprendizaje y el impacto en conversión.
+Basándote en el análisis de este funnel durante los últimos 30 días, diseña 5 experimentos concretos para mejorar la conversión:
+[LINK DEL FUNNEL]
+Para cada experimento, estructura la información así:
+Experimento #[N]: [Nombre descriptivo]
+- Hipótesis · Segmento objetivo · Tamaño del segmento (usuarios/semana)
+- Intervención propuesta · Métrica primaria · Métricas secundarias
+- Duración estimada · Esfuerzo (Bajo/Medio/Alto) · Impacto esperado · Riesgos a monitorear
+Presenta los experimentos en una tabla comparativa final: Experimento | Esfuerzo | Impacto Esperado | Prioridad (1-5)
+Prioriza considerando la matriz esfuerzo vs. impacto.
+Incluye el link al funnel y sugiere cómo crear cohorts en Amplitude para cada segmento objetivo.</pre></div>
+</article>
+<article class="card" id="P8">
+  <header>
+    <span class="pid">P8</span>
+    <h3>Comparar dos períodos</h3>
+    <span class="chip mode">Default</span>
+    <span class="chip ok">Funciona</span>
+  </header>
+  <p class="origen">Origen: Prompt #5 (Guía de prompts)</p>
+  <div class="grid2">
+    <div><h4>Para qué sirve</h4><ul class=""><li>QBR, estacionalidad o impacto de un lanzamiento: tabla Métrica | P1 | P2 | Cambio % | Insight.</li><li>Funciona aunque los charts no tengan period-over-period: el agente consulta el período anterior.</li></ul></div>
+    <div><h4>Qué verificamos en el proyecto demo</h4><ul class="check"><li>Tabla Métrica | P1 | P2 | Δ %: Search Performed 3.485 vs 3.465 (+0,6 %) y conversión 27,0 % vs 27,2 %, es decir, estable.</li><li>Paso a paso y por dispositivo, con hipótesis y recomendaciones.</li><li>Verificado con el MCP: período 1 = 3.485 exacto. Período 2 = 3.431 (≈1 % de diferencia con el agente, probablemente por el borde de la ventana).</li></ul></div>
+  </div>
+  <div class="code"><button onclick="copy(this)">Copiar</button><pre>Actúa como un analista de business intelligence enfocado en análisis de tendencias temporales y estacionalidad. Tu objetivo es identificar cambios significativos entre períodos y explicar sus causas con hipótesis fundamentadas.
+Compara el rendimiento de este dashboard entre [Período 1: fechas exactas] vs [Período 2: fechas exactas]:
+[LINK DEL DASHBOARD]
+Si los charts del dashboard NO tienen period-over-period configurado:
+1. Consulta directamente los eventos del período anterior
+2. Calcula las métricas clave para ambos períodos
+3. Genera la comparación manualmente
+Si los charts SÍ tienen period-over-period configurado:
+1. Usa los datos de comparación ya disponibles en los charts
+2. Analiza las variaciones y tendencias
+Para el análisis:
+- Identifica cambios significativos (&gt;10%) en métricas clave
+- Explica posibles causas estacionales, de producto o de mercado
+- Segmenta por dimensiones relevantes (país, canal, plataforma, etc.)
+- Presenta los hallazgos en formato de tabla con columnas: Métrica | [Período 1] | [Período 2] | Cambio % | Insight
+Incluye:
+- Tabla comparativa de métricas principales
+- Hipótesis sobre las causas de los cambios más significativos
+- Recomendaciones de acciones a tomar basadas en los hallazgos</pre></div>
+</article>
+<article class="card" id="P9">
+  <header>
+    <span class="pid">P9</span>
+    <h3>Documentar el análisis en un notebook</h3>
+    <span class="chip mode">Default</span>
+    <span class="chip ok">Funciona</span>
+  </header>
+  <p class="origen">Origen: Prompt #6 (Guía de prompts)</p>
+  <div class="grid2">
+    <div><h4>Para qué sirve</h4><ul class=""><li>Convierte el resultado de cualquier análisis en un notebook compartible con resumen, hallazgos y próximos pasos.</li><li>Verifica el orden real de las filas antes de compartir el link.</li></ul></div>
+    <div><h4>Qué verificamos en el proyecto demo</h4><ul class="check"><li>Creó el notebook «Análisis de Embudo: Diagnóstico de Conversión y Fricción en Ficha de Tour» con 13 filas y 5 charts.</li><li>Verificado con el MCP: orden correcto (resumen → funnel → tabla → desgloses → recomendaciones → próximos pasos), marcado como generado por IA y sin publicar.</li></ul></div>
+  </div>
+  <div class="code"><button onclick="copy(this)">Copiar</button><pre>Actúa como un analista de datos que documenta sus hallazgos de forma estructurada y profesional para compartir con equipos multifuncionales.
+Con el resultado del análisis de este hilo genera un notebook en Amplitude que incluya:
+- Título descriptivo del análisis realizado
+- Fecha y período analizado
+- Resumen ejecutivo (3-5 puntos clave)
+- Hallazgos detallados con visualizaciones y links a charts
+- Recomendaciones accionables priorizadas
+- Próximos pasos sugeridos
+NOTEBOOK - INSTRUCCIÓN CRÍTICA DE ORDEN: Después de crear el notebook, SIEMPRE llama a get_notebook para verificar el orden real de las filas. Si alguna fila está fuera de lugar, usa edit_notebook con set_rows para reordenar todas las filas en el orden correcto antes de compartir el link. No compartas el link del notebook sin haber verificado y corregido el orden.
+Comparte el link del notebook en este hilo.</pre></div>
+</article>
+<article class="card" id="P10">
+  <header>
+    <span class="pid">P10</span>
+    <h3>/remember: definiciones persistentes</h3>
+    <span class="chip mode">Cualquiera</span>
+    <span class="chip warn">Funciona, con salvedades</span>
+  </header>
+  <p class="origen">Origen: Notebook «Dominando el AI Chat» (comando remember)</p>
+  <div class="grid2">
+    <div><h4>Para qué sirve</h4><ul class=""><li>Guarda definiciones y preferencias en la memoria del agente (menú + › My Memory) para conversaciones futuras.</li><li>Es memoria del usuario: para reglas de todo el equipo usá AI Context.</li></ul></div>
+    <div><h4>Qué verificamos en el proyecto demo</h4><ul class="check"><li>Escrito como texto («remember: …») el agente respondió «Guardado», pero My Memory no cambió y en un chat nuevo volvió a preguntar qué era la conversión.</li><li>Con el comando /remember (escribí / y elegilo) respondió «Remembered» y en un chat nuevo calculó directo: 518 / 1.993 = 25,99 %, en tabla.</li><li>Verificado con el MCP: los usuarios diarios de esa semana coinciden exacto (367, 357, 348, 367, 335, 351, 384).</li></ul></div>
+  </div>
+  <div class="code"><button onclick="copy(this)">Copiar</button><pre>/remember En el proyecto demo &quot;conversión&quot; = usuarios con Booking Completed / usuarios con Search Performed, ventana de 1 día. Mostrá los resultados en tablas y la semana empieza el lunes.</pre></div>
+</article>
+
+<h2 id="agentes"><small>AI AGENTS</small>Dashboard Agent y Session Replay Agent</h2>
+<p class="lead">Chat &amp; Agents › New agent › plantilla. El texto de instrucciones es el prompt que define en qué se enfoca el agente en cada corrida.</p>
+
+<article class="card" id="A1">
+  <header>
+    <span class="pid">A1</span>
+    <h3>Dashboard Agent: instrucciones</h3>
+    <span class="chip mode">Specialized Agent</span>
+    <span class="chip ok">Funciona</span>
+  </header>
+  <p class="origen">Origen: Nuevo</p>
+  <div class="grid2">
+    <div><h4>Para qué sirve</h4><ul class=""><li>Analiza todos los charts del dashboard y devuelve insights priorizados, cada uno con su segmento y una acción.</li><li>Admite seguimiento con preguntas: hace un chart deep dive y crea charts nuevos.</li><li>Si está programado, compara con la corrida anterior: qué es nuevo, qué cambió y qué sigue igual.</li></ul></div>
+    <div><h4>Qué verificamos en el proyecto demo</h4><ul class="check"><li>Entendió el foco: «Mantendré separados los indicadores de ayer de los totales de 30 días».</li><li>4 insights con segmento y acción. Android 12,8 % vs Windows 47,2 %, igual que el funnel por dispositivo.</li><li>No inventó: dijo que no encontró un cambio semanal mayor a 10 % verificable.</li></ul></div>
+  </div>
+  <div class="code"><button onclick="copy(this)">Copiar</button><pre>Dashboard del flujo de reserva de &lt;producto&gt;: de &lt;evento inicial&gt; a &lt;evento final&gt; (&lt;N&gt; pasos, ventana &lt;X&gt;). La métrica principal es &lt;métrica&gt;; la secundaria, &lt;métrica 2&gt;.
+Enfocate en: 1) cambios semana contra semana de más de 10 % en la conversión o en algún paso; 2) el paso &lt;paso crítico&gt;, que concentra la mayor caída; 3) la brecha mobile vs desktop por &lt;propiedad de dispositivo&gt;.
+Para cada hallazgo decí qué cambió, desde cuándo, qué segmento lo explica y una acción concreta. Los KPIs en vista headline muestran el valor de ayer: no los compares contra totales de 30 días. No modifiques el dashboard.</pre></div>
+</article>
+
+<article class="card" id="A2">
+  <header>
+    <span class="pid">A2</span>
+    <h3>Session Replay Agent: pregunta interactiva</h3>
+    <span class="chip mode">Specialized Agent</span>
+    <span class="chip warn">Funciona, con salvedades</span>
+  </header>
+  <p class="origen">Origen: Nuevo</p>
+  <div class="grid2">
+    <div><h4>Para qué sirve</h4><ul class=""><li>Toma una muestra de replays dentro de un funnel o de un evento.</li><li>Detecta fricción (rage y dead clicks) y mapea navegación y engagement.</li><li>Cada hallazgo trae el elemento de UI, el % de sesiones afectadas y un highlight reel.</li></ul></div>
+    <div><h4>Qué verificamos en el proyecto demo</h4><ul class="check"><li>Analizó 8 sesiones y creó 2 highlight reels. El stepper de viajeros genera fricción en 3 de 8 sesiones; input#detail-date tuvo 23 clics en 84 s.</li><li>La corrida previa marcó el botón «Confirmar reserva» (button#experiment-cta-btn) en 5 de 7 sesiones.</li><li>Ojo: la muestra son solo los replays grabados (los eventos sintéticos no generan replays), y respondió en inglés.</li></ul></div>
+  </div>
+  <div class="code"><button onclick="copy(this)">Copiar</button><pre>Con los replays de los últimos 30 días, ¿dónde se traban los usuarios entre &lt;paso A&gt; y &lt;paso B&gt;? Dame hasta 3 hallazgos con: elemento de UI, % de sesiones afectadas sobre el total analizado, un clip de ejemplo y una recomendación. Aclará cuántas sesiones analizaste. Respondé en español.</pre></div>
+</article>
+
+<h2 id="mcp"><small>MCP</small>Amplitude desde Claude, Cursor o ChatGPT</h2>
+<p class="lead">Servidor: <code>https://mcp.amplitude.com/mcp</code> (EU: <code>mcp.eu.amplitude.com/mcp</code>). En Claude Code: <code>claude mcp add --transport http --scope user Amplitude https://mcp.amplitude.com/mcp</code>. Estos prompts los corrimos vía MCP para verificar lo que hicieron los agentes.</p>
+
+<article class="card" id="M1">
+  <header>
+    <span class="pid">M1</span>
+    <h3>Auditar un dashboard creado por IA</h3>
+    <span class="chip mode">MCP (Claude)</span>
+    <span class="chip ok">Funciona</span>
+  </header>
+  <p class="origen">Origen: Nuevo</p>
+  <div class="grid2">
+    <div><h4>Para qué sirve</h4><ul class=""><li>Lee la estructura real: filas, chart IDs y definiciones, sin abrir la UI.</li></ul></div>
+    <div><h4>Qué verificamos en el proyecto demo</h4><ul class="check"><li>Devolvió 8 chart IDs, sus filas y las definiciones tipadas. Así detectamos el uso de tour_card y la vista headline de los KPIs.</li></ul></div>
+  </div>
+  <div class="code"><button onclick="copy(this)">Copiar</button><pre>Leé el dashboard &lt;link&gt; y listame cada chart con su definición: eventos, métrica, ventana, filtros y rango. Después decime si algún chart usa eventos fusionados o duplicados.</pre></div>
+</article>
+<article class="card" id="M2">
+  <header>
+    <span class="pid">M2</span>
+    <h3>Validar números de un agente</h3>
+    <span class="chip mode">MCP (Claude)</span>
+    <span class="chip ok">Funciona</span>
+  </header>
+  <p class="origen">Origen: Nuevo</p>
+  <div class="grid2">
+    <div><h4>Para qué sirve</h4><ul class=""><li>Recalcula de forma independiente lo que dijo un agente.</li></ul></div>
+    <div><h4>Qué verificamos en el proyecto demo</h4><ul class="check"><li>Coincidencia exacta: 6.191 → 5.173 → 2.837 → 2.441 → 2.124 → 1.955 → 1.816 (29,3 %).</li></ul></div>
+  </div>
+  <div class="code"><button onclick="copy(this)">Copiar</button><pre>Recalculá el funnel Search Performed → tour_card → Booking Started → Traveler Info Entered → Checkout Reviewed → Payment Submitted → Booking Completed, últimos 30 días, ventana 1 día, y comparalo paso a paso con el chart &lt;link&gt;.</pre></div>
+</article>
+<article class="card" id="M3">
+  <header>
+    <span class="pid">M3</span>
+    <h3>Desglose rápido para confirmar una causa raíz</h3>
+    <span class="chip mode">MCP (Claude)</span>
+    <span class="chip ok">Funciona</span>
+  </header>
+  <p class="origen">Origen: Nuevo</p>
+  <div class="grid2">
+    <div><h4>Para qué sirve</h4><ul class=""><li>Confirma la dimensión que según el agente explica el problema.</li></ul></div>
+    <div><h4>Qué verificamos en el proyecto demo</h4><ul class="check"><li>Mac 69 %, Windows 65 %, iPad 54 %, iPhone 51 %, Android 46 %: confirma lo que dijo el agente.</li></ul></div>
+  </div>
+  <div class="code"><button onclick="copy(this)">Copiar</button><pre>Desglosá el paso tour_card → Booking Started por device_type, últimos 30 días, y ordená de mayor a menor conversión.</pre></div>
+</article>
+<article class="card" id="M4">
+  <header>
+    <span class="pid">M4</span>
+    <h3>Gestionar AI Context desde Claude</h3>
+    <span class="chip mode">MCP (Claude)</span>
+    <span class="chip ok">Funciona</span>
+  </header>
+  <p class="origen">Origen: Nuevo</p>
+  <div class="grid2">
+    <div><h4>Para qué sirve</h4><ul class=""><li>Lee o reemplaza el AI Context de un proyecto.</li></ul></div>
+    <div><h4>Qué verificamos en el proyecto demo</h4><ul class="check"><li>get_amplitude_context leyó el texto actual y manage_amp_context lo reemplazó y después lo restauró.</li></ul></div>
+  </div>
+  <div class="code"><button onclick="copy(this)">Copiar</button><pre>Mostrame el AI Context del proyecto &lt;id&gt;. Después reemplazalo por este texto (guardá antes una copia del actual): &lt;texto&gt;</pre></div>
+</article>
+
+<h2 id="skills"><small>SKILLS</small>Una skill creada y probada</h2>
+<p class="lead">Chat › + › Skills › Add Skill. El agente elige la skill por la <b>descripción</b>, así que la descripción tiene que decir CUÁNDO usarla. También aparecen como comando: <code>/resumen-ejecutivo-dashboard</code>.</p>
+
+<article class="card" id="S1">
+  <header>
+    <span class="pid">S1</span>
+    <h3>Skill «resumen-ejecutivo-dashboard»</h3>
+    <span class="chip mode">Skill in-app (scope User)</span>
+    <span class="chip ok">Funciona</span>
+  </header>
+  <p class="origen">Origen: Nuevo</p>
+  <div class="grid2">
+    <div><h4>Para qué sirve</h4><ul class=""><li>Descripción: Usar cuando pidan un resumen ejecutivo, un reporte semanal, un &quot;cómo venimos&quot; o un texto para stakeholders a partir de un dashboard.</li><li>Se activa sola si la pregunta coincide con la descripción.</li></ul></div>
+    <div><h4>Qué verificamos en el proyecto demo</h4><ul class="check"><li>Ante «¿Cómo venimos esta semana? Lo tengo que mandar a stakeholders» se activó sola: la traza mostró «User Skills: Load».</li><li>Respetó el formato (Resumen, Tabla, Alertas y Próximo paso) y aclaró el período de cada número.</li><li>Ajuste: sumaba únicos diarios, por eso el punto 2 ahora pide únicos deduplicados.</li></ul></div>
+  </div>
+  <div class="code"><button onclick="copy(this)">Copiar</button><pre>Nombre: resumen-ejecutivo-dashboard
+Descripción: Usar cuando pidan un resumen ejecutivo, un reporte semanal, un &quot;cómo venimos&quot; o un texto para stakeholders a partir de un dashboard.
+Instrucciones:
+1. Leé el dashboard completo y la definición de cada chart antes de opinar.
+2. Para cada chart, compará los últimos 7 días completos (sin hoy) contra los 7 días anteriores y calculá la variación %. Usá usuarios únicos deduplicados del período, nunca la suma de únicos diarios.
+3. Si un chart está en vista headline/KPI, aclará a qué período corresponde el número (último día vs total del rango).
+4. Formato de salida, en español:
+## Resumen: 3 bullets, el más importante primero
+## Tabla: Chart | Últimos 7 días | 7 días previos | Δ % | Lectura en 1 línea
+## Alertas: solo cambios mayores a 10 % o caídas de conversión
+## Próximo paso recomendado: 1 acción concreta
+5. Incluí el link de cada chart citado. No modifiques el dashboard ni sus charts.
+Scope: User (o Org para compartirla)</pre></div>
+</article>
+
+<h2 id="contexto"><small>AI CONTEXT</small>Cómo mejora las respuestas y cómo estructurarlo</h2>
+<div class="tiles">
+<div class="tile"><span class="n">SIN CONTEXTO</span><b>«¿Tasa de activación de usuarios nuevos?»</b>«En este proyecto no hay un evento o métrica guardada con el nombre de activación. ¿Qué acción consideras como activación?» Después ofreció 3 opciones para elegir.</div>
+<div class="tile"><span class="n">CON CONTEXTO</span><b>Misma pregunta, mismo proyecto</b>«La tasa de activación de usuarios nuevos en los últimos 30 días fue de 44,91 %» (1.625 de 3.618). Usó la definición exacta: funnel Search Performed → Booking Started, ventana de 7 días, New Users, únicos deduplicados. Respondió sin preguntar.</div>
+<div class="tile"><span class="n">DOS NIVELES</span><b>Organización + Proyecto</b>Hasta 10.000 caracteres cada uno. Si chocan, gana Proyecto. Archivos: hasta 50 por nivel. El MCP lee solo el texto.</div>
+</div>
+
+<article class="card" id="C1">
+  <header>
+    <span class="pid">C1</span>
+    <h3>Plantilla de AI Context (ejemplo proyecto demo)</h3>
+    <span class="chip mode">Settings › Projects › AI Controls</span>
+    <span class="chip ok">Funciona</span>
+  </header>
+  <p class="origen">Origen: Nuevo</p>
+  <div class="grid2">
+    <div><h4>Para qué sirve</h4><ul class=""><li>Estructura: Business Overview · Key Metrics · Funnel · Segments · Rules DO/DON’T · Data notes.</li><li>Una línea = una regla con nombres exactos de eventos y propiedades.</li></ul></div>
+    <div><h4>Qué verificamos en el proyecto demo</h4><ul class="check"><li>Misma pregunta, mismo proyecto. Sin contexto, el agente repreguntó; con contexto, calculó directo con la definición del negocio.</li><li>Cargado y restaurado con manage_amp_context (MCP). Al terminar, el proyecto volvió a su contexto original.</li><li>El agente consultó «Search Knowledge Base»: también busca en los archivos subidos en AI Controls.</li></ul></div>
+  </div>
+  <div class="code"><button onclick="copy(this)">Copiar</button><pre>## Business Overview
+Marketplace de tours (demo): marketplace web de tours en LATAM. B2C, reserva y pago online.
+North Star: reservas completadas por semana (`Booking Completed`).
+
+## Key Metrics
+- **Conversión**: usuarios con `Booking Completed` / usuarios con `Search Performed`, mismo usuario, ventana de 1 día.
+- **Activación**: usuario nuevo que hace `Booking Started` dentro de los 7 días posteriores a su primer `Search Performed`.
+- **Interés en un tour**: `tour_card` (une `Tour Card Clicked` y `Tour Detail Viewed`). Usá siempre `tour_card`.
+
+## Funnel principal
+`Search Performed` → `tour_card` → `Booking Started` → `Traveler Info Entered` → `Checkout Reviewed` → `Payment Submitted` → `Booking Completed`
+
+## Segments
+- Mobile: `device_type` = Apple iPhone o Android. Desktop: Windows o Mac.
+- `platform` siempre es &quot;Web&quot;: no lo uses para dispositivos.
+- Plan: user property `plan` (free, plus, premium).
+
+## Rules
+DO:
+- Default: últimos 30 días, diario; la semana empieza el lunes.
+- Contá únicos deduplicados; nunca sumes únicos diarios.
+- KPI en headline: aclará si es el último día o el total.
+DON&#x27;T:
+- Usar `Search Results Viewed` ni `Reservation Confirmed` como pasos (duplican).
+- Usar `Page Viewed` como paso de un funnel.
+
+## Data notes
+- Datos de demo (synthetic_user_*). Timezone: UTC.</pre></div>
+</article>
+
+<h2 id="lecciones"><small>APRENDIZAJES</small>Lo que nos enseñó verificar</h2>
+<div class="tiles"><div class="tile"><span class="n">01</span><b>Validá los números contra el chart</b>Deep research y el Data Science Agent consultan por SQL una copia que puede venir atrasada (no vio la carga del día). Los charts sí la tenían.</div><div class="tile"><span class="n">02</span><b>Mirá qué muestra cada KPI</b>La vista headline muestra el último día, no el total del rango. El agente y las descripciones lo leyeron mal.</div><div class="tile"><span class="n">03</span><b>Proponer, aprobar, aplicar, verificar</b>Con estos 4 pasos el agente nunca tocó un chart y cada cambio se pudo auditar.</div><div class="tile"><span class="n">04</span><b>/remember, no «remember:»</b>Escrito como texto no guarda nada aunque responda «Guardado». El comando /remember sí persiste.</div><div class="tile"><span class="n">05</span><b>AI Context mata la repregunta</b>Con las definiciones del negocio, «activación» se calcula directo. Sin ellas, el agente adivina o pregunta.</div><div class="tile"><span class="n">06</span><b>La descripción activa la skill</b>La skill se activó sola por su descripción. Las instrucciones tienen que pedir únicos deduplicados y el idioma de salida.</div></div>
+
+<h2 id="docs"><small>DOCUMENTACIÓN</small>Fuentes</h2>
+<table><tbody><tr><td>Global Agent (AI Chat)</td><td><a href="https://amplitude.com/docs/amplitude-ai/global-agent-overview" target="_blank">https://amplitude.com/docs/amplitude-ai/global-agent-overview</a></td></tr><tr><td>Agent Modes: Fast, Default, Investigate</td><td><a href="https://amplitude.com/docs/amplitude-ai/agent-modes" target="_blank">https://amplitude.com/docs/amplitude-ai/agent-modes</a></td></tr><tr><td>Specialized Agents</td><td><a href="https://amplitude.com/docs/amplitude-ai/specialized-agents-overview" target="_blank">https://amplitude.com/docs/amplitude-ai/specialized-agents-overview</a></td></tr><tr><td>Dashboard Agent</td><td><a href="https://amplitude.com/docs/amplitude-ai/dashboard-agent" target="_blank">https://amplitude.com/docs/amplitude-ai/dashboard-agent</a></td></tr><tr><td>Session Replay Agent</td><td><a href="https://amplitude.com/docs/amplitude-ai/session-replay-agent" target="_blank">https://amplitude.com/docs/amplitude-ai/session-replay-agent</a></td></tr><tr><td>Custom Agents</td><td><a href="https://amplitude.com/docs/amplitude-ai/custom-agents" target="_blank">https://amplitude.com/docs/amplitude-ai/custom-agents</a></td></tr><tr><td>Agent Skills (in-app)</td><td><a href="https://amplitude.com/docs/amplitude-ai/agent-skills" target="_blank">https://amplitude.com/docs/amplitude-ai/agent-skills</a></td></tr><tr><td>Amplitude MCP Server</td><td><a href="https://amplitude.com/docs/amplitude-ai/amplitude-mcp" target="_blank">https://amplitude.com/docs/amplitude-ai/amplitude-mcp</a></td></tr><tr><td>Amplitude MCP Marketplace (skills para Claude Code / Cursor)</td><td><a href="https://amplitude.com/docs/amplitude-ai/amplitude-mcp/plugins" target="_blank">https://amplitude.com/docs/amplitude-ai/amplitude-mcp/plugins</a></td></tr><tr><td>AI Context</td><td><a href="https://amplitude.com/docs/amplitude-ai/ai-context" target="_blank">https://amplitude.com/docs/amplitude-ai/ai-context</a></td></tr><tr><td>AI Settings and Controls</td><td><a href="https://amplitude.com/docs/amplitude-ai/ai-controls" target="_blank">https://amplitude.com/docs/amplitude-ai/ai-controls</a></td></tr><tr><td>Blog · Get to Know Amplitude&#x27;s New Always-On Data Analysts</td><td><a href="https://amplitude.com/blog/amplitude-ai-agents-launch" target="_blank">https://amplitude.com/blog/amplitude-ai-agents-launch</a></td></tr><tr><td>Blog · What&#x27;s new with Amplitude agents</td><td><a href="https://amplitude.com/blog/whats-new-with-amplitude-agents" target="_blank">https://amplitude.com/blog/whats-new-with-amplitude-agents</a></td></tr><tr><td>Blog · How We Built Agents That Understand Product Analytics</td><td><a href="https://amplitude.com/blog/agents-understand-product-analytics" target="_blank">https://amplitude.com/blog/agents-understand-product-analytics</a></td></tr></tbody></table>
+
+</main>
+<script>function copy(b){const t=b.nextElementSibling.innerText;const ok=()=>{b.textContent='Copiado';setTimeout(()=>b.textContent='Copiar',1500)};try{navigator.clipboard.writeText(t).then(ok,()=>{const r=document.createRange();r.selectNodeContents(b.nextElementSibling);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Seleccionado: Cmd+C'})}catch(e){}}</script>
+</body></html>
