@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guía de priorización de experimentos · Banco Falabella</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--ink:#1C1F24;--muted:#5B6170;--violet:#6369D1;--vsoft:#ECEDFB;--bg:#F1F2F4;--line:#D5DAE0;--green:#4ADE4A;--ok:#1F8A4C;--warn:#B45A09;--pink:#E84B8A}
+*{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+.mono,.chip,.n,.k{font-family:'Roboto Mono',ui-monospace,monospace}
+.top{background:var(--ink);color:#fff;padding:48px 6vw 40px} .top .k{font-weight:600;font-size:12px;color:var(--green);letter-spacing:.08em}
+.top h1{margin:.3em 0 .2em;font-size:40px;line-height:1.15} .top p{color:#B8BDC6;max-width:760px;margin:0;font-size:17px}
+.steps3{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap} .steps3 span{background:#2A2E35;border-radius:20px;padding:6px 14px;font-size:14px} .steps3 b{color:var(--green);font-family:'Roboto Mono',monospace;margin-right:6px}
+main{padding:28px 6vw 70px;max-width:1240px}
+.bigs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:8px 0 10px}
+.big{background:#fff;border-radius:16px;padding:22px 22px 18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:6px;min-height:170px;transition:transform .15s,box-shadow .15s;border:1px solid transparent}
+.big:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.08);border-color:var(--vsoft)}
+.big .n{color:var(--violet);font-weight:700;font-size:22px} .big b{font-size:19px} .big span{color:var(--muted);font-size:14px} .big .go{margin-top:auto;color:var(--violet);font-weight:700;font-size:13px}
+section{padding-top:30px} h2{font-size:26px;margin:16px 0 6px} h2 small{font:600 12px 'Roboto Mono',monospace;color:var(--violet);display:block;letter-spacing:.06em}
+.lead{color:var(--muted);margin:0 0 16px;max-width:860px}
+.card{background:#fff;border-radius:14px;padding:20px 22px} .card h3{margin:8px 0 6px;font-size:19px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px} .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:900px){.grid2,.grid4{grid-template-columns:1fr}}
+.chip{display:inline-block;font-weight:600;font-size:11px;padding:3px 10px;border-radius:20px;background:var(--vsoft);color:var(--violet)}
+.chip.c0{background:var(--violet);color:#fff} .chip.c1{background:var(--ink);color:#fff} .chip.c2{background:var(--pink);color:#fff}
+ul{margin:6px 0 10px;padding-left:20px} li{margin:4px 0;font-size:14.5px} ul.check{list-style:none;padding-left:0} ul.check li::before{content:'✓  ';color:var(--violet);font-weight:700}
+.warn{color:var(--warn);font-size:14px;border-top:1px solid var(--line);padding-top:10px;margin-bottom:0}
+.rice .L{font:700 38px 'Roboto Mono',monospace;color:var(--violet);line-height:1} .rice ul{font-family:'Roboto Mono',monospace} .rice li{font-size:13px}
+.formula{background:var(--ink);color:var(--green);border-radius:12px;padding:18px;text-align:center;font:700 18px 'Roboto Mono',monospace;margin:16px 0} .formula small{display:block;color:#B8BDC6;font:400 13px Inter,sans-serif;margin-top:6px}
+.flow{display:grid;grid-template-columns:repeat(8,1fr);gap:8px} @media(max-width:900px){.flow{grid-template-columns:repeat(2,1fr)}}
+.step{background:#fff;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:4px;font-size:13px} .step .n{color:var(--violet);font-weight:700} .step span{color:var(--muted)} .step em{color:var(--muted);font-size:12px}
+.step.foco{background:var(--violet);color:#fff} .step.foco .n,.step.foco span,.step.foco em{color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0} .tile{background:#fff;border-radius:12px;padding:14px 16px;font-size:14px;color:var(--muted)} .tile b{display:block;color:var(--ink);margin:4px 0} .tile .n{color:var(--violet);font-weight:700;font-size:18px}
+.bar{display:flex;height:54px;border-radius:10px;overflow:hidden;margin:12px 0} .seg{display:flex;align-items:center;justify-content:center;color:#fff;font:700 18px 'Roboto Mono',monospace} .s0{background:var(--violet)} .s1{background:var(--ink)} .s2{background:var(--pink)}
+table{border-collapse:collapse;width:100%;background:#fff;border-radius:12px;overflow:hidden;font-size:14.5px} th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top} thead th{color:var(--muted);font:600 12px 'Roboto Mono',monospace}
+.dark{background:var(--ink);color:#fff;border-radius:14px;padding:18px 22px} .dark h4{color:var(--green);font:700 12px 'Roboto Mono',monospace;margin:0 0 8px;letter-spacing:.06em} .dark li{color:#E6E8EC} .dark .mono{color:var(--green);margin-right:8px}
+.note{background:#fff;border-left:4px solid var(--violet);border-radius:8px;padding:12px 16px;font-size:14.5px;margin:14px 0}
+.arr{color:var(--violet);font-weight:700}
+.code{position:relative;background:var(--ink);border-radius:12px;margin-top:12px} .code pre{margin:0;padding:18px;color:#E6E8EC;font:12.5px/1.6 'Roboto Mono',monospace;white-space:pre;overflow:auto}
+.code button{position:absolute;top:10px;right:10px;background:var(--green);border:0;border-radius:6px;padding:4px 10px;font-weight:700;cursor:pointer}
+.back{font:600 12px 'Roboto Mono',monospace;color:var(--violet);text-decoration:none;display:inline-block;margin-top:12px}
+footer{color:var(--muted);font-size:13px;padding:30px 6vw}
+</style></head><body>
+<header class="top">
+<div class="k">BANCO FALABELLA · GUÍA DE LA METODOLOGÍA</div>
+<h1 id="inicio">Cómo priorizar experimentos</h1>
+<p>Filtrar, puntuar y decidir cada mes, con datos y criterios claros. ¿Qué corremos primero, y cómo explicamos por qué?</p>
+<div class="steps3"><span><b>01</b>Filtrar</span><span><b>02</b>Puntuar</span><span><b>03</b>Decidir</span></div>
+</header>
+<main>
+<div class="bigs"><a class="big" href="#proceso"><span class="n">00</span><b>Proceso end-to-end</b><span>Los 8 pasos de un experimento y dónde entra la priorización.</span><span class="go">Ver ›</span></a><a class="big" href="#filtros"><span class="n">01</span><b>Filtrar</b><span>Dos preguntas de sí o no: ¿se puede medir? ¿está listo?</span><span class="go">Ver ›</span></a><a class="big" href="#rice"><span class="n">02</span><b>Puntuar con RICE</b><span>Reach, Impact, Confidence y Effort, con escalas fijas.</span><span class="go">Ver ›</span></a><a class="big" href="#valor"><span class="n">02</span><b>Valor en $</b><span>El mismo voto, traducido al idioma del negocio.</span><span class="go">Ver ›</span></a><a class="big" href="#votacion"><span class="n">02</span><b>Quién vota y cómo</b><span>Cada número con su dueño. Panel de 5 y reglas de voto.</span><span class="go">Ver ›</span></a><a class="big" href="#cartera"><span class="n">03</span><b>Cartera 70/20/10</b><span>Cómo se reparten los cupos del mes.</span><span class="go">Ver ›</span></a><a class="big" href="#comite"><span class="n">03</span><b>Comité mensual</b><span>Antes, durante y después. Agenda de 60 minutos y vía rápida.</span><span class="go">Ver ›</span></a><a class="big" href="#plantillas"><span class="n">+</span><b>Plantillas</b><span>Hipótesis, matriz RICE, checklist de filtros y acta.</span><span class="go">Ver ›</span></a></div>
+
+<section id="proceso"><h2><small>00 · PROCESO END-TO-END</small>Dónde encaja la priorización</h2>
+<p class="lead">El proceso de experimentación tiene 8 pasos. La metodología ordena los pasos 02 a 04: la hipótesis pasa los filtros, se puntúa con RICE y el comité decide qué pasa al brief.</p>
+<div class="flow"><div class="step"><span class="n">01</span><b>Descubrir la oportunidad</b><span>PM + Data</span><em>Problema descrito con datos</em></div><div class="step foco"><span class="n">02</span><b>Generar hipótesis</b><span>PM</span><em>Si… entonces… porque…</em></div><div class="step foco"><span class="n">03</span><b>Calcular el RICE</b><span>PM + Data</span><em>Score y lugar en el backlog</em></div><div class="step foco"><span class="n">04</span><b>Completar el brief</b><span>PM</span><em>Brief aprobado</em></div><div class="step"><span class="n">05</span><b>Configurar en Amplitude</b><span>Data + Dev</span><em>Experimento activo</em></div><div class="step"><span class="n">06</span><b>Monitorear</b><span>Data</span><em>Guardrails con alertas</em></div><div class="step"><span class="n">07</span><b>Leer resultados</b><span>Data + PM</span><em>Lanzar, iterar o descartar</em></div><div class="step"><span class="n">08</span><b>Documentar</b><span>PM</span><em>Entrada en el repositorio</em></div></div>
+<div class="note">El círculo se cierra en el paso 08: cada resultado documentado, gane o pierda, se convierte en evidencia para el Confidence de las ideas siguientes.</div>
+<a class="back" href="#inicio">↑ Volver</a></section>
+
+<section id="filtros"><h2><small>01 · FILTRAR</small>Dos preguntas de sí o no</h2>
+<p class="lead">Se responden antes de puntuar, para no gastar tiempo del comité en ideas que no se pueden correr. Una idea que no pasa no se descarta: queda en preparación.</p>
+<div class="grid2"><div class="card"><span class="chip">FILTRO A</span><h3>¿Se puede medir?</h3><ul class="check"><li>El tráfico alcanza el efecto mínimo detectable (MDE) en 6 semanas o menos.</li><li>La métrica primaria reacciona dentro del período del test. Las de largo plazo van como guardrail.</li><li>Los usuarios expuestos caben en el presupuesto de MTU del experimento.</li></ul><p class="warn">Si no: rediseñar (métrica más cercana, otra superficie) o validar barato con un fake door, una encuesta o session replay.</p></div><div class="card"><span class="chip">FILTRO B</span><h3>¿Está listo para correr?</h3><ul class="check"><li>Hipótesis completa: Si [cambio] → entonces [métrica] mejora [X%] → porque [mecanismo].</li><li>Los eventos de la métrica primaria y del guardrail ya llegan a Amplitude.</li><li>La superficie tiene el SDK de Experiment (web component o nativo).</li><li>Tiene un PO responsable y un analista asignados.</li></ul><p class="warn">Si no: queda «En preparación» con lo que falta y quién lo resuelve. Vuelve al comité siguiente.</p></div></div>
+<div class="note"><b>Cómo calcular el MDE:</b> con el Reach mensual, la conversión actual de la métrica primaria y un 95% de confianza y 80% de potencia, se estima cuántas semanas hacen falta para detectar el lift esperado. Si pasa de 6 semanas, la idea se rediseña o se valida de forma más barata.</div>
+<a class="back" href="#inicio">↑ Volver</a></section>
+
+<section id="rice"><h2><small>02 · PUNTUAR</small>RICE: el mismo cálculo para todas las ideas</h2>
+<p class="lead">El Framework RICE convierte «¿qué hacemos primero?» en un cálculo. Para el banco, Impact se mide sobre la métrica primaria del experimento.</p>
+<div class="grid4"><div class="card rice"><div class="L">R</div><h3>Reach</h3><p><b>¿A cuántos usuarios llega en un mes?</b></p><ul class=""><li>Usuarios únicos por mes del evento o la pantalla donde corre el test.</li></ul><span class="chip">Dato de Amplitude</span></div><div class="card rice"><div class="L">I</div><h3>Impact</h3><p><b>¿Cuánto mueve la métrica si gana?</b></p><ul class=""><li>3 · masivo (&gt;20%)</li><li>2 · alto (10–20%)</li><li>1 · medio (5–10%)</li><li>0,5 · bajo (1–5%)</li><li>0,25 · mínimo (&lt;1%)</li></ul><span class="chip">Voto del panel</span></div><div class="card rice"><div class="L">C</div><h3>Confidence</h3><p><b>¿Qué evidencia lo respalda?</b></p><ul class=""><li>100% · cuanti + cuali</li><li>80% · Amplitude o research</li><li>50% · benchmark</li><li>20% · sin evidencia</li></ul><span class="chip">Evidencia enlazada</span></div><div class="card rice"><div class="L">E</div><h3>Effort</h3><p><b>¿Cuánto cuesta lanzarlo?</b></p><ul class=""><li>Personas-semana: diseño, desarrollo, QA y configuración en Amplitude.</li></ul><span class="chip">Estimación del tech lead</span></div></div>
+<div class="formula">RICE = (Reach × Impact × Confidence) ÷ Effort<small>No tiene unidad: solo sirve para comparar iniciativas entre sí.</small></div>
+<div class="note"><b>Ejemplo ilustrativo:</b> Reach 40.000 · Impact 2 · Confidence 0,8 · Effort 3 → (40.000 × 2 × 0,8) ÷ 3 = <b>21.333</b>. Regla de oro: el score sirve cuando se comparan 5, 10 o 20 ideas entre sí.</div>
+<a class="back" href="#inicio">↑ Volver</a></section>
+
+<section id="valor"><h2><small>02 · PUNTUAR</small>El RICE ordena; el valor en $ lo explica</h2>
+<p class="lead">El RICE no tiene unidad. Para hablar con negocio, el mismo voto de Impact se traduce a pesos.</p>
+<div class="formula">Valor $/mes = Reach × conversión × lift × valor por conversión × Confidence</div>
+<div class="grid2">
+<div class="card"><h3>Impact → lift esperado</h3><p class="lead">Se usa el punto medio de cada rango de la escala.</p><table><thead><tr><th>Impact votado</th><th>Lift esperado</th></tr></thead><tbody><tr><td>3</td><td>20%</td></tr><tr><td>2</td><td>15%</td></tr><tr><td>1</td><td>7,5%</td></tr><tr><td>0,5</td><td>3%</td></tr><tr><td>0,25</td><td>0,5%</td></tr></tbody></table></div>
+<div class="card"><h3>De dónde sale cada dato</h3><table><thead><tr><th>Dato</th><th>Fuente</th></tr></thead><tbody><tr><td>Reach</td><td>Amplitude</td></tr><tr><td>Conversión actual</td><td>Amplitude, funnel de la métrica primaria</td></tr><tr><td>Lift esperado</td><td>El Impact votado, traducido con la tabla</td></tr><tr><td>Valor por conversión</td><td>Tabla fija de Finanzas por producto</td></tr><tr><td>Confidence</td><td>La misma del RICE</td></tr></tbody></table></div>
+</div>
+<div class="tiles"><div class="tile"><b>Desempata</b>dos ideas con RICE parecido.</div><div class="tile"><b>Explica</b>la decisión al sponsor y a negocio.</div><div class="tile"><b>Detecta apuestas</b>valor alto con RICE medio → candidata al 20%.</div></div>
+<div class="note">Si la métrica no tiene un valor en $ directo (por ejemplo, usabilidad), la idea compite solo por RICE. La tabla de valor por conversión la arma Finanzas por producto (por ejemplo, apertura de cuenta, uso de un beneficio o canje) y se revisa al inicio de cada cuatrimestre.</div>
+<a class="back" href="#inicio">↑ Volver</a></section>
+
+<section id="votacion"><h2><small>02 · CRITERIOS</small>Quién pone cada número y quién vota</h2>
+<p class="lead">Solo se vota lo subjetivo. Todo lo demás sale de un dato o de quien lo sabe estimar.</p>
+<table><thead><tr><th>Variable</th><th>Quién la pone</th><th>Cómo</th><th>¿Se vota?</th></tr></thead><tbody><tr><td>Reach</td><td>Analista de experimentación</td><td>Dato de Amplitude</td><td>No</td></tr><tr><td>Impact</td><td>Panel de 5 personas</td><td>Voto privado, escala 0,25–3</td><td>Sí</td></tr><tr><td>Confidence</td><td>PO propone · analista valida</td><td>Tabla de evidencia</td><td>No</td></tr><tr><td>Effort</td><td>Tech lead del equipo</td><td>Personas-semana</td><td>No</td></tr><tr><td>Valor por conversión</td><td>Finanzas / negocio</td><td>Tabla fija, se revisa cada cuatrimestre</td><td>No</td></tr></tbody></table>
+<h3 style="margin-top:22px">Panel de votación: 5 personas</h3>
+<div class="tiles"><div class="tile"><span class="n">1</span><b>Líder de práctica de analítica</b>Preside y desempata</div><div class="tile"><span class="n">2</span><b>Analista de experimentación</b>Evidencia y estadística</div><div class="tile"><span class="n">3</span><b>Product / Growth Lead</b>Estrategia y KPIs</div><div class="tile"><span class="n">4</span><b>UX / Research</b>Comportamiento del usuario</div><div class="tile"><span class="n">5</span><b>PO de otro equipo</b>Mirada cruzada · rota cada mes</div></div>
+<h3>Reglas del voto</h3>
+<div class="tiles"><div class="tile"><b>Voto privado y simultáneo</b>Formulario o planning poker. Nadie ve el voto del otro antes de votar.</div><div class="tile"><b>Quien propone no vota</b>Presenta su idea en 3 minutos y responde preguntas.</div><div class="tile"><b>Si hay más de 1 punto de diferencia</b>5 minutos de discusión y se vuelve a votar.</div><div class="tile"><b>Resultado = promedio</b>Quórum: 4 de 5. Si falta uno, se promedia entre los presentes.</div></div>
+<div class="note">Por qué 5: es impar, cubre las cinco miradas que necesita el Impact (analítica, estadística, estrategia, usuario y otro equipo) y se puede reunir todos los meses. Con quórum de 4, una ausencia no frena la decisión.</div>
+<a class="back" href="#inicio">↑ Volver</a></section>
+
+<section id="cartera"><h2><small>03 · DECIDIR</small>Cartera 70/20/10</h2>
+<p class="lead">El ranking solo, sin cartera, llena todos los cupos de mejoras rápidas. La cartera reserva lugar para apuestas y exploración.</p>
+<div class="bar"><div style="flex:70" class="seg s0">70%</div><div style="flex:20" class="seg s1">20%</div><div style="flex:10" class="seg s2">10%</div></div>
+<div class="tiles"><div class="tile"><span class="chip c0">70% · MEJORAS</span><b>Mejoras rápidas</b>Effort ≤ 2 personas-semana: copy, orden, UI.</div><div class="tile"><span class="chip c1">20% · APUESTAS</span><b>Apuestas</b>Cambios de flujo o funciones nuevas. Effort de 3 a 8.</div><div class="tile"><span class="chip c2">10% · EXPLORACIÓN</span><b>Exploración</b>Validar demanda antes de construir: fake door, encuesta, prototipo.</div></div>
+<div class="tiles"><div class="tile"><b>Cupos del mes</b>Los experimentos que el tráfico y el desarrollo permiten correr en paralelo.</div><div class="tile"><b>Orden dentro de cada franja</b>Por RICE, de mayor a menor.</div><div class="tile"><b>Una superficie, un test</b>Dos tests en la misma pantalla solo con exclusión mutua en Amplitude Experiment.</div><div class="tile"><b>Todos los equipos juegan</b>Cada equipo con backlog tiene al menos un cupo por cuatrimestre.</div></div>
+<a class="back" href="#inicio">↑ Volver</a></section>
+
+<section id="comite"><h2><small>03 · DECIDIR</small>Comité mensual</h2>
+<p class="lead"><b>Primera semana de cada mes · 60 minutos.</b> Panel de 5 + POs que presentan + tech leads. Legal / Seguridad cuando el test toca crédito o datos sensibles.</p>
+<div class="grid2" style="grid-template-columns:1fr 1.2fr 1fr">
+<div class="card"><span class="chip">ANTES · ASINCRÓNICO</span><ul class=""><li>Las ideas se cargan con la plantilla de hipótesis.</li><li>El analista completa Reach y los dos filtros.</li><li>El tech lead estima Effort; el PO enlaza la evidencia de Confidence.</li><li>Cierre: 5 días hábiles antes del comité.</li></ul></div>
+<div class="dark"><h4>DURANTE · 60 MIN</h4><ul style="list-style:none;padding:0"><li><b class='mono'>10&#x27;</b> Resultados del mes y aprendizajes</li><li><b class='mono'>30&#x27;</b> Ideas nuevas: pitch de 3&#x27; + voto de Impact</li><li><b class='mono'>15&#x27;</b> Armar la cartera: 70/20/10 y colisiones</li><li><b class='mono'>5&#x27;</b> Acta: decisiones, dueños y fechas</li></ul></div>
+<div class="card"><span class="chip">DESPUÉS</span><ul class=""><li>Acta y backlog actualizados en 48 horas.</li><li>Las elegidas pasan al brief (paso 04).</li><li>El comité que abre cada cuatrimestre fija los cupos del período.</li></ul></div>
+</div>
+<div class="note">Vía rápida: si algo no puede esperar (un error o una campaña con fecha), el líder de práctica y 2 votantes lo aprueban fuera del comité y se informa en el siguiente.</div>
+<h3>Estados del backlog</h3>
+<p><span class='chip'>Idea</span> <span class='arr'>›</span> <span class='chip'>En preparación</span> <span class='arr'>›</span> <span class='chip'>Lista</span> <span class='arr'>›</span> <span class='chip'>Priorizada</span> <span class='arr'>›</span> <span class='chip'>Corriendo</span> <span class='arr'>›</span> <span class='chip'>Aprendida</span></p>
+<a class="back" href="#inicio">↑ Volver</a></section>
+
+<section id="plantillas"><h2><small>+ · PLANTILLAS</small>Para copiar y usar</h2>
+<h3>Plantilla de hipótesis (carga de ideas)</h3><div class="code"><button onclick="cp('t1',this)">Copiar</button><pre id="t1">IDEA: [nombre corto]
+Equipo / PO: [equipo] · [nombre]
+Superficie: [pantalla o flujo]
+
+HIPÓTESIS
+Si [cambio en el tratamiento]
+→ entonces [métrica primaria] mejora [X%]
+→ porque [mecanismo causal]
+
+EVIDENCIA (define el Confidence)
+- Cuantitativa: [chart de Amplitude, link]
+- Cualitativa: [session replay, encuesta, research, link]
+
+MÉTRICAS
+Primaria: [evento / fórmula]
+Guardrail: [métrica que no puede empeorar]</pre></div>
+<h3>Matriz RICE (Google Sheets)</h3><div class="code"><button onclick="cp('t2',this)">Copiar</button><pre id="t2">ID | Idea | Equipo | Franja (70/20/10) | Filtro A | Filtro B | Reach | Impact | Confidence | Effort | RICE | Conversión actual | Valor por conversión | Valor $/mes | Estado
+---|------|--------|-------------------|----------|----------|-------|--------|------------|--------|------|-------------------|----------------------|-------------|-------
+01 |      |        |                   | Sí / No  | Sí / No  |       |        |            |        |      |                   |                      |             | Idea
+
+Fórmulas (Google Sheets, fila 2):
+RICE        =G2*H2*I2/J2
+Lift        =SWITCH(H2, 3,0.2, 2,0.15, 1,0.075, 0.5,0.03, 0.25,0.005)
+Valor $/mes =G2*L2*Lift*M2*I2</pre></div>
+<h3>Acta del comité</h3><div class="code"><button onclick="cp('t3',this)">Copiar</button><pre id="t3">COMITÉ DE EXPERIMENTACIÓN · [mes año]
+Asistentes: [panel de 5 + invitados] · Quórum: [sí / no]
+
+1. RESULTADOS DEL MES
+- [experimento] → [lanzar / iterar / descartar] · aprendizaje: [una línea]
+
+2. IDEAS VOTADAS
+- [ID] [idea] · Impact: [promedio] · RICE: [n] · Valor $/mes: [n]
+
+3. CARTERA DEL MES (cupos: [n])
+- 70% Mejoras: [IDs]
+- 20% Apuestas: [IDs]
+- 10% Exploración: [IDs]
+
+4. DECISIONES Y DUEÑOS
+- [decisión] · dueño: [nombre] · fecha: [dd/mm]</pre></div>
+<h3>Cómo arrancamos</h3>
+<div class="tiles"><div class="tile"><span class="n">01</span><b>Nombrar el panel</b>Las 5 personas y el dueño del backlog.</div><div class="tile"><span class="n">02</span><b>Valor por conversión</b>Finanzas arma la tabla por producto.</div><div class="tile"><span class="n">03</span><b>Cargar el backlog</b>Las ideas actuales en la matriz RICE, con los filtros.</div><div class="tile"><span class="n">04</span><b>Primer comité</b>Enero 2027, primera semana del mes.</div></div>
+<a class="back" href="#inicio">↑ Volver</a></section>
+</main>
+<footer>Minders · Diciembre 2026 · Basado en el Framework RICE y el Proceso end-to-end de experimentación.</footer>
+<script>function cp(id,b){navigator.clipboard.writeText(document.getElementById(id).innerText);b.textContent='Copiado';setTimeout(()=>b.textContent='Copiar',1500)}</script>
+</body></html>
